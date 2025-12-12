@@ -25,6 +25,19 @@ app.post('/login', (req, res)=>{
     
 })
 
+app.get('/weather', async (req, res)=>{
+    const {city , appid} = req.query;
+    const weatherInfo = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${appid}`);
+    const data = await weatherInfo.json();
+    if (data.cod !== 200) {
+      return res.status(404).json({ message: 'City not found' });
+    }
+
+    res.status(200).json(data);
+
+  
+
+})
 
 app.listen(3000, ()=>{
     console.log('server is running on port 3000')
