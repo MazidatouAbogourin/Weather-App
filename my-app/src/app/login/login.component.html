@@ -1,0 +1,11 @@
+<div class="card">
+    <form action="" [formGroup]="loginForm">
+        <label for="Username">Username</label>
+        <input type="text" placeholder="Enter Your Username..." formControlName="username">
+        <small *ngIf="username?.touched && username?.errors" [ngClass]="'error'"> Username is incorrect</small>
+        <label for="Password">Password</label>
+        <input type="text" placeholder="Enter Your Password..." formControlName="password">
+        <small *ngIf="password?.touched && password?.errors" [ngClass]="'error'"> Password is incorrect</small>
+        <button (click)="onLogin()">Submit</button>
+    </form>
+</div>

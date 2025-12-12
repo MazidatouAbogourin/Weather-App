@@ -1,0 +1,15 @@
+<div class="container" >
+  <input  placeholder="Enter city" [formControl]="cityInput ">
+  <button (click)="getWeather()">Get Weather</button>
+
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+  <div *ngIf="weatherData" class="weather-card">
+    <h2>{{ weatherData.name }}, {{ weatherData.sys.country }}</h2>
+    <img src="http://openweathermap.org/img/wn/{{ weatherData.weather[0].icon }}@2x.png" alt="weather icon">
+    <p><strong>{{ weatherData.weather[0].description }}</strong> </p>
+    <h2>{{ weatherData.main.temp }} &deg; F</h2>
+    <p>Feels like :{{ weatherData.main.feels_like }} </p>
+    <p>Humidity : {{ weatherData.main.humidity }}</p>
+    <p>Wind : {{ weatherData.wind.speed }} </p>
+
